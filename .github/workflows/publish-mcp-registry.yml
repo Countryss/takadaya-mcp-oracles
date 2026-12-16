@@ -1,0 +1,46 @@
+name: Publish Remote MCP Servers to Official MCP Registry
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "servers/**/server.json"
+  workflow_dispatch:
+
+jobs:
+  publish-mcp-registry:
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write
+      contents: read
+
+    steps:
+      - name: Checkout catalog repository
+        uses: actions/checkout@v4
+
+      - name: Install official mcp-publisher CLI
+        run: |
+          ARCH=$(uname -m | sed 's/x86_64/amd64/;s/aarch64/arm64/')
+          OS=$(uname -s | tr '[:upper:]' '[:lower:]')
+          curl -fsSL "https://github.com/modelcontextprotocol/registry/releases/latest/download/mcp-publisher_${OS}_${ARCH}.tar.gz" | tar -xz mcp-publisher
+          chmod +x ./mcp-publisher
+          ./mcp-publisher --version || true
+
+      - name: Authenticate via GitHub OIDC (no secrets required)
+        run: ./mcp-publisher login github-oidc
+
+      - name: Validate and publish all server.json manifests
+        run: |
+          ROOT_DIR="$PWD"
+          for manifest in "$ROOT_DIR"/servers/*/server.json; do
+            dir=$(dirname "$manifest")
+            name=$(basename "$dir")
+            echo "=== Processing $name ==="
+            cd "$dir"
+            "$ROOT_DIR/mcp-publisher" validate
+            # 同一バージョンが既に公開済みの場合はスキップして他サーバーを継続公開
+            if ! "$ROOT_DIR/mcp-publisher" publish; then
+              echo "::warning::Publish returned non-zero for $name (possibly already published at this version). Continuing."
+            fi
+          done

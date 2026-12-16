@@ -1,0 +1,27 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.Countryss/export-control-eccn-oracle",
+  "title": "US/EU Export Control & ECCN License Oracle (MCP)",
+  "description": "Deterministic US EAR (15 CFR 774/738/740/746), EU Dual-Use (2021/821 & 2026/2288) CN mapping, BIS...",
+  "version": "1.0.0",
+  "repository": {
+    "url": "https://github.com/Countryss/takadaya-mcp-oracles",
+    "source": "github",
+    "subfolder": "servers/export-control-eccn-oracle"
+  },
+  "websiteUrl": "https://apify.com/takadaya/export-control-eccn-oracle",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://takadaya--export-control-eccn-oracle.apify.actor/mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Apify API token in Bearer format (e.g. Bearer apify_api_...)",
+          "isRequired": true,
+          "isSecret": true
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.Countryss/us-mortgage-regz-apor-limits-oracle",
+  "title": "US Mortgage Reg Z (APOR/HPML/HOEPA/QM) & Loan Limits Oracle",
+  "description": "Deterministic US mortgage compliance oracle combining 2026/2027 FHFA Conforming Loan Limits, HUD/...",
+  "version": "1.0.0",
+  "repository": {
+    "url": "https://github.com/Countryss/takadaya-mcp-oracles",
+    "source": "github",
+    "subfolder": "servers/us-mortgage-regz-apor-limits-oracle"
+  },
+  "websiteUrl": "https://apify.com/takadaya/us-mortgage-regz-apor-limits-oracle",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://takadaya--us-mortgage-regz-apor-limits-oracle.apify.actor/mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Apify API token in Bearer format (e.g. Bearer apify_api_...)",
+          "isRequired": true,
+          "isSecret": true
+        }
+      ]
+    }
+  ]
+}

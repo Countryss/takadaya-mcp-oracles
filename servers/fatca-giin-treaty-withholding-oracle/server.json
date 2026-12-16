@@ -1,0 +1,27 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.Countryss/fatca-giin-treaty-withholding-oracle",
+  "title": "FATCA GIIN, LEI & US Tax Treaty Withholding Oracle (MCP)",
+  "description": "Verify IRS FATCA GIINs (529K+ FFIs), track monthly revocations, resolve GLEIF LEI parents, and co...",
+  "version": "1.0.0",
+  "repository": {
+    "url": "https://github.com/Countryss/takadaya-mcp-oracles",
+    "source": "github",
+    "subfolder": "servers/fatca-giin-treaty-withholding-oracle"
+  },
+  "websiteUrl": "https://apify.com/takadaya/fatca-giin-treaty-withholding-oracle",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://takadaya--fatca-giin-treaty-withholding-oracle.apify.actor/mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Apify API token in Bearer format (e.g. Bearer apify_api_...)",
+          "isRequired": true,
+          "isSecret": true
+        }
+      ]
+    }
+  ]
+}
