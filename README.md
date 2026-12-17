@@ -4,7 +4,7 @@ Deterministic, zero-BYOK **Remote Model Context Protocol (MCP)** servers powered
 
 All servers expose **stateless Streamable HTTP (`/mcp`)** endpoints ready for **Claude Desktop, Cursor, Windsurf, n8n, Make, and custom AI agents**.
 
-> Last synced: `2026-12-16` | Total published remote MCP servers: **5**
+> Last synced: `2026-12-17` | Total published remote MCP servers: **5**
 
 ---
 
